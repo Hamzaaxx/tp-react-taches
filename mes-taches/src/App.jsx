@@ -2,8 +2,11 @@ import { useState } from 'react'
 import Carte from './components/Carte.jsx'
 import Compteur from './components/Compteur.jsx'
 import Entete from './components/Entete.jsx'
+import Filtres from './components/Filtres.jsx'
+import FormulaireAjout from './components/FormulaireAjout.jsx'
 import ListeTaches from './components/ListeTaches.jsx'
 import Pied from './components/Pied.jsx'
+import Statistiques from './components/Statistiques.jsx'
 
 const TACHES_INITIALES = [
   { id: 1, titre: 'Installer Node.js et Vite', terminee: true },
@@ -14,6 +17,18 @@ const TACHES_INITIALES = [
 
 function App() {
   const [taches, setTaches] = useState(TACHES_INITIALES)
+  const [filtre, setFiltre] = useState('toutes')
+
+  const tachesVisibles = taches.filter((tache) => {
+    if (filtre === 'actives') return !tache.terminee
+    if (filtre === 'terminees') return tache.terminee
+    return true
+  })
+
+  function ajouterTache(titre) {
+    const nouvelleTache = { id: Date.now(), titre, terminee: false }
+    setTaches([...taches, nouvelleTache])
+  }
 
   function basculerTache(id) {
     setTaches(taches.map((tache) =>
@@ -31,12 +46,21 @@ function App() {
       <Carte titre="Compteur">
         <Compteur />
       </Carte>
+      <Carte titre="Nouvelle tâche">
+        <FormulaireAjout onAjouter={ajouterTache} />
+      </Carte>
       <Carte titre="Ma liste">
-        <ListeTaches
-          taches={taches}
-          onBasculer={basculerTache}
-          onSupprimer={supprimerTache}
-        />
+        <div style={{ display: 'grid', gap: 12 }}>
+          <Filtres filtre={filtre} onChanger={setFiltre} />
+          <ListeTaches
+            taches={tachesVisibles}
+            onBasculer={basculerTache}
+            onSupprimer={supprimerTache}
+          />
+        </div>
+      </Carte>
+      <Carte titre="Statistiques">
+        <Statistiques taches={taches} />
       </Carte>
       <Pied auteur="Hamza" />
     </div>
