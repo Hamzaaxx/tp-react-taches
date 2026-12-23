@@ -65,6 +65,12 @@ function App() {
     setTaches(taches.filter((tache) => tache.id !== id))
   }
 
+  function modifierTache(id, titre) {
+    setTaches(taches.map((tache) =>
+      tache.id === id ? { ...tache, titre } : tache,
+    ))
+  }
+
   function supprimerTerminees() {
     setTaches(taches.filter((tache) => !tache.terminee))
   }
@@ -90,6 +96,7 @@ function App() {
             <ListeTaches
               taches={tachesVisibles}
               onBasculer={basculerTache}
+              onModifier={modifierTache}
               onSupprimer={supprimerTache}
             />
           )}
