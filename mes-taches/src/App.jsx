@@ -65,6 +65,10 @@ function App() {
     setTaches(taches.filter((tache) => tache.id !== id))
   }
 
+  function supprimerTerminees() {
+    setTaches(taches.filter((tache) => !tache.terminee))
+  }
+
   return (
     <div className="app">
       <Entete titre="Mes tâches" sousTitre="Mon premier projet React" />
@@ -89,6 +93,15 @@ function App() {
               onSupprimer={supprimerTache}
             />
           )}
+          <div className="ligne">
+            <button
+              className="danger"
+              disabled={restantes === taches.length}
+              onClick={supprimerTerminees}
+            >
+              Supprimer les tâches terminées
+            </button>
+          </div>
         </div>
       </Carte>
       <Carte titre="Statistiques">
